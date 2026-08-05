@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Etalase — Katalog Produk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark">✂</span>
+        <div>
+          <h1>Etalase OWAN</h1>
+          <p class="brand-sub">katalog produk</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" type="text" placeholder="Cari produk…" autocomplete="off" />
+        </label>
+        <select id="categorySelect">
+          <option value="">Semua kategori</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="statusBar" class="status-bar" hidden></section>
+
+    <section id="loadingState" class="state-panel">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Menarik data dari <code>dummyjson.com/products</code>…</p>
+    </section>
+
+    <section id="errorState" class="state-panel" hidden>
+      <p class="error-title">Gagal memuat produk.</p>
+      <p class="error-detail" id="errorDetail">Terjadi kesalahan saat menghubungi API.</p>
+      <button id="retryBtn" class="retry-btn">Coba lagi</button>
+    </section>
+
+    <section id="emptyState" class="state-panel" hidden>
+      <p>Tidak ada produk yang cocok dengan pencarianmu.</p>
+    </section>
+
+    <section id="productGrid" class="product-grid" hidden aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Data: <a href="https://dummyjson.com/products" target="_blank" rel="noopener">dummyjson.com/products</a> — dibuat dengan HTML, CSS &amp; JavaScript murni.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
